@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Hills Momo - Menu</title>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Top Section -->
+    <div class="top-section">
+      <header class="header">
+        <div class="icon-btn glass"><i class="fa-solid fa-bars"></i></div>
+        <div class="brand">
+          <i class="fa-solid fa-utensils chef-hat"></i>
+          <div class="brand-name">The Hills Momo</div>
+          <div class="tagline">Good Food, Good Mood <i class="fa-solid fa-heart"></i></div>
+        </div>
+        <div class="icon-btn glass" onclick="openCartModal()">
+          <i class="fa-solid fa-cart-shopping"></i>
+          <span class="cart-badge" id="cartCount">0</span>
+        </div>
+      </header>
+
+      <div class="service-bar glass">
+        <div class="service-tab active" onclick="selectTab(this, 'Dine In')"><i class="fa-solid fa-utensils"></i> Dine In</div>
+        <div class="service-tab" onclick="selectTab(this, 'Takeaway')"><i class="fa-solid fa-bag-shopping"></i> Takeaway</div>
+        <div class="service-tab" onclick="selectTab(this, 'Home Delivery')"><i class="fa-solid fa-motorcycle"></i> Delivery</div>
+      </div>
+
+      <div class="delivery-banner glass">
+        <i class="fa-solid fa-motorcycle"></i> Home Delivery Min Order: ₹250 | Call: 9690443134
+      </div>
+
+      <div class="categories glass" id="categoryBar"></div>
+    </div>
+
+    <!-- Full Menu Grid -->
+    <div class="food-grid" id="menuGrid"></div>
+
+    <!-- Location & Contact Section -->
+    <div class="contact-card glass">
+      <div class="contact-title">Visit & Contact Us</div>
+
+      <a class="contact-row map-row" href="https://www.google.com/maps/search/?api=1&query=S+Kumar+ka+choraha+near+Falah+e+Darain+inter+college+Moradabad" target="_blank">
+        <div class="c-icon map-bg"><i class="fa-solid fa-location-dot"></i></div>
+        <div class="c-text">
+          <small>Google Maps</small>
+          <span>S Kumar ka choraha, near Falah e Darain Inter College, Moradabad</span>
+        </div>
+        <span class="c-pill map-pill">Map</span>
+      </a>
+
+      <a class="contact-row insta-row" href="https://www.instagram.com/thehillsmomo" target="_blank">
+        <div class="c-icon insta-bg"><i class="fa-brands fa-instagram"></i></div>
+        <div class="c-text">
+          <small>Instagram</small>
+          <span>@thehillsmomo</span>
+        </div>
+        <span class="c-pill insta-pill">Follow</span>
+      </a>
+
+      <a class="contact-row wa-row" href="https://wa.me/919690443134" target="_blank">
+        <div class="c-icon wa-bg"><i class="fa-brands fa-whatsapp"></i></div>
+        <div class="c-text">
+          <small>WhatsApp</small>
+          <span>9690443134</span>
+        </div>
+        <span class="c-pill wa-pill">Chat</span>
+      </a>
+
+      <a class="contact-row gbp-row" href="https://share.google/2Jf92nOFk1rLFIyf8" target="_blank">
+        <div class="c-icon gbp-bg"><i class="fa-brands fa-google"></i></div>
+        <div class="c-text">
+          <small>Google Business Profile</small>
+          <span>The Hills Momo</span>
+        </div>
+        <span class="c-pill gbp-pill">View</span>
+      </a>
+    </div>
+
+    <!-- Floating Cart Card -->
+    <div class="floating-cart glass" id="floatingCart">
+      <div class="fc-left" onclick="openCartModal()">
+        <div class="fc-count"><span id="fcItems">0</span> Items | View <i class="fa-solid fa-chevron-up"></i></div>
+        <div class="fc-total">Total: ₹<span id="fcTotal">0</span></div>
+      </div>
+      <button class="fc-confirm-btn" onclick="openCheckout()">Confirm Order <i class="fa-solid fa-arrow-right"></i></button>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav glass">
+      <div class="nav-item active" onclick="selectNav(this)"><i class="fa-solid fa-house"></i><span>Home</span></div>
+      <div class="nav-item" onclick="openCartModal()"><i class="fa-regular fa-rectangle-list"></i><span>Orders</span></div>
+      <div class="nav-item" onclick="selectNav(this)"><i class="fa-regular fa-heart"></i><span>Favorites</span></div>
+      <div class="nav-item" onclick="window.open('https://wa.me/919690443134', '_blank')"><i class="fa-brands fa-whatsapp"></i><span>Chat</span></div>
+    </nav>
+  </div>
+
+  <!-- Toast Alert -->
+  <div class="toast" id="toast"></div>
+
+  <!-- Cart Items Modal -->
+  <div class="modal-overlay" id="cartModal" onclick="if(event.target===this) closeModal('cartModal')">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3><i class="fa-solid fa-bag-shopping"></i> Order Items</h3>
+        <button class="close-btn" onclick="closeModal('cartModal')"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div id="cartItems" class="cart-items"></div>
+      <div class="modal-foot">
+        <div class="cart-total-row">
+          <span>Total Bill:</span>
+          <b>₹<span id="cartTotal">0</span></b>
+        </div>
+        <button class="primary-btn" onclick="openCheckout()">Confirm Order <i class="fa-solid fa-arrow-right"></i></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Checkout Details Modal -->
+  <div class="modal-overlay" id="checkoutModal" onclick="if(event.target===this) closeModal('checkoutModal')">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3>Confirm Order</h3>
+        <button class="close-btn" onclick="closeModal('checkoutModal')"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="checkout-mode-tag" id="modeTag">Mode: Dine In</div>
+      <div id="checkoutFields" class="checkout-fields"></div>
+      <button class="wa-btn" onclick="sendWhatsAppOrder()">
+        <i class="fa-brands fa-whatsapp"></i> Confirm & Send on WhatsApp
+      </button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
